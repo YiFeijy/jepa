@@ -1,0 +1,21 @@
+# Large rebuildable data caches and intermediate arrays
+cache/
+cache_*/
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Per-fold model checkpoints and row-level binary prediction dumps
+out/*/*.pt
+out/*/*.npz
+out/ensemble/*.npz
+out/smoke/
+out_*/*/*.pt
+out_*/*/*.npz
+out_*/ensemble/*.npz
+out_*/smoke/
+
+# Exported binary TorchScript archives (SHA-256 tracked in out*/model_sha256.txt)
+models/*.ts
+models_*/**/*.ts
+*.zip

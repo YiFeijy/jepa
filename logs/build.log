@@ -1,0 +1,13 @@
+sha256 OK
+1 0 {'fold': 1, 'e24_train': 102812, '0_from_0': 58285, '0_from_0_exact': 0, '0_from_1': 8481, '0_from_1_exact': 115} 181.25
+2 0 {'fold': 2, 'e24_train': 107189, '0_from_0': 59651, '0_from_0_exact': 0, '0_from_1': 8315, '0_from_1_exact': 102} 182.14
+0 0 {'fold': 0, 'e24_train': 105760, '0_from_0': 60292, '0_from_0_exact': 0, '0_from_1': 8270, '0_from_1_exact': 119} 182.98
+5 0 {'fold': 5, 'e24_train': 200607, '0_from_0': 115750, '0_from_0_exact': 0, '0_from_1': 16388, '0_from_1_exact': 226} 183.09
+1 1 {'fold': 1, 'e24_train': 102812, '0_from_0': 58285, '0_from_0_exact': 0, '0_from_1': 8481, '0_from_1_exact': 115, 'ctrp_train': 257692, '1_from_0': 8677, '1_from_0_exact': 115, '1_from_1': 224718, '1_from_1_exact': 0} 187.2
+2 1 {'fold': 2, 'e24_train': 107189, '0_from_0': 59651, '0_from_0_exact': 0, '0_from_1': 8315, '0_from_1_exact': 102, 'ctrp_train': 261560, '1_from_0': 8685, '1_from_0_exact': 102, '1_from_1': 228096, '1_from_1_exact': 0} 188.28
+0 1 {'fold': 0, 'e24_train': 105760, '0_from_0': 60292, '0_from_0_exact': 0, '0_from_1': 8270, '0_from_1_exact': 119, 'ctrp_train': 266925, '1_from_0': 8524, '1_from_0_exact': 119, '1_from_1': 232711, '1_from_1_exact': 0} 189.35
+5 1 {'fold': 5, 'e24_train': 200607, '0_from_0': 115750, '0_from_0_exact': 0, '0_from_1': 16388, '0_from_1_exact': 226, 'ctrp_train': 464256, '1_from_0': 16916, '1_from_0_exact': 226, '1_from_1': 404804, '1_from_1_exact': 0} 192.75
+3 0 {'fold': 3, 'e24_train': 109622, '0_from_0': 60864, '0_from_0_exact': 0, '0_from_1': 7978, '0_from_1_exact': 97} 53.28
+4 0 {'fold': 4, 'e24_train': 109444, '0_from_0': 67649, '0_from_0_exact': 0, '0_from_1': 9071, '0_from_1_exact': 147} 54.84
+3 1 {'fold': 3, 'e24_train': 109622, '0_from_0': 60864, '0_from_0_exact': 0, '0_from_1': 7978, '0_from_1_exact': 97, 'ctrp_train': 256279, '1_from_0': 8221, '1_from_0_exact': 97, '1_from_1': 223445, '1_from_1_exact': 0} 59.33
+4 1 {'fold': 4, 'e24_train': 109444, '0_from_0': 67649, '0_from_0_exact': 0, '0_from_1': 9071, '0_from_1_exact': 147, 'ctrp_train': 256147, '1_from_0': 9278, '1_from_0_exact': 147, '1_from_1': 223371, '1_from_1_exact': 0} 60.99

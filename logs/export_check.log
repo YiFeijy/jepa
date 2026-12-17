@@ -1,0 +1,3 @@
+check_pure.ts forward(__torch__.___torch_mangle_289.Model self, Tensor ccle, Tensor chem, Tensor dose) -> ((Tensor, Tensor))
+check_prior.ts forward(__torch__.___torch_mangle_740.WithPrior self, Tensor ccle, Tensor chem, Tensor dose, Tensor e_meta, Tensor e_priors, Tensor v_meta, Tensor v_priors) -> ((Tensor, Tensor))
+passed pure equivalence, zero-prior fallback, and non-empty prior checks

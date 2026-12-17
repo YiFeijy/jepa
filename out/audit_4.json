@@ -1,0 +1,13 @@
+{
+  "fold": 4,
+  "e24_train": 109444,
+  "0_from_0": 67649,
+  "0_from_0_exact": 0,
+  "0_from_1": 9071,
+  "0_from_1_exact": 147,
+  "ctrp_train": 256147,
+  "1_from_0": 9278,
+  "1_from_0_exact": 147,
+  "1_from_1": 223371,
+  "1_from_1_exact": 0
+}

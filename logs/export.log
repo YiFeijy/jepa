@@ -1,0 +1,8 @@
+pure.ts forward(__torch__.___torch_mangle_873.Model self, Tensor ccle, Tensor chem, Tensor dose) -> ((Tensor, Tensor))
+prior.ts forward(__torch__.___torch_mangle_2200.WithPrior self, Tensor ccle, Tensor chem, Tensor dose, Tensor e_meta, Tensor e_priors, Tensor v_meta, Tensor v_priors) -> ((Tensor, Tensor))
+passed pure equivalence, zero-prior fallback, and non-empty prior checks
+masked_pure.ts forward(__torch__.___torch_mangle_3527.Model self, Tensor ccle, Tensor chem, Tensor dose) -> ((Tensor, Tensor))
+masked_prior.ts forward(__torch__.___torch_mangle_4855.WithPrior self, Tensor ccle, Tensor chem, Tensor dose, Tensor e_meta, Tensor e_priors, Tensor v_meta, Tensor v_priors) -> ((Tensor, Tensor))
+passed pure equivalence, zero-prior fallback, and non-empty prior checks
+masked_ torch.Size([6, 978]) torch.Size([6, 1]) history fallback passed
+base torch.Size([6, 978]) torch.Size([6, 1]) history fallback passed

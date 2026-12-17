@@ -1,0 +1,15 @@
+0 Mean abs discrepancy CPU vs GPU {0: 3.155723340696666e-05, 1: 3.402642864092452e-05} max 0.0015622973442077637
+1 Mean abs discrepancy CPU vs GPU {0: 2.9770689275995724e-05, 1: 4.20134361605918e-05} max 0.0015273094177246094
+2 Mean abs discrepancy CPU vs GPU {0: 3.0164155801786275e-05, 1: 3.2967000657259225e-05} max 0.001597583293914795
+3 Mean abs discrepancy CPU vs GPU {0: 3.0034821396147823e-05, 1: 3.9362018222784325e-05} max 0.0018437504768371582
+4 Mean abs discrepancy CPU vs GPU {0: 3.0013177062557208e-05, 1: 3.780365206990229e-05} max 0.002075761556625366
+                    e24_pcc  ctrp_mae
+path  quadrant                       
+prior both_unseen  0.151690  0.178767
+      unseen_cell  0.227777  0.112269
+      unseen_drug  0.201801  0.163990
+      unseen_pair  0.283510  0.085279
+pure  both_unseen  0.151690  0.178767
+      unseen_cell  0.194498  0.113335
+      unseen_drug  0.196556  0.163964
+      unseen_pair  0.238606  0.086194
