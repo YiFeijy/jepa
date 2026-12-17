@@ -1,0 +1,38 @@
+[
+  {
+    "fold": 0,
+    "f2f_rows": 29003,
+    "f2f_drugs": 81,
+    "f2f_cells": 40
+  },
+  {
+    "fold": 1,
+    "f2f_rows": 28121,
+    "f2f_drugs": 72,
+    "f2f_cells": 40
+  },
+  {
+    "fold": 2,
+    "f2f_rows": 26940,
+    "f2f_drugs": 82,
+    "f2f_cells": 39
+  },
+  {
+    "fold": 3,
+    "f2f_rows": 30116,
+    "f2f_drugs": 82,
+    "f2f_cells": 43
+  },
+  {
+    "fold": 4,
+    "f2f_rows": 25066,
+    "f2f_drugs": 77,
+    "f2f_cells": 40
+  },
+  {
+    "fold": 5,
+    "f2f_rows": 49261,
+    "f2f_drugs": 101,
+    "f2f_cells": 46
+  }
+]

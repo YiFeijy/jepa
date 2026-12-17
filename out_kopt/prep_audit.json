@@ -1,0 +1,152 @@
+{
+  "version": "e415eea800b9d4a01f523944af4f9b4ba11dfbaf523aad42084e6a0cadc54742",
+  "folds": [
+    {
+      "fold": 0,
+      "elapsed_s": 16.53,
+      "f2f_multi_assay_rows": 29003,
+      "frev_multi_assay_rows": 3092,
+      "cross_prior_stats": {
+        "unseen_pair": {
+          "n": 56362,
+          "has_own_prior": 56362,
+          "has_cross_assay_prior": 45626
+        },
+        "unseen_cell": {
+          "n": 75216,
+          "has_own_prior": 75216,
+          "has_cross_assay_prior": 11724
+        },
+        "unseen_drug": {
+          "n": 139844,
+          "has_own_prior": 139844,
+          "has_cross_assay_prior": 107603
+        },
+        "both_unseen": {
+          "n": 18180,
+          "has_own_prior": 0,
+          "has_cross_assay_prior": 0
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "elapsed_s": 16.2,
+      "f2f_multi_assay_rows": 28121,
+      "frev_multi_assay_rows": 2541,
+      "cross_prior_stats": {
+        "unseen_pair": {
+          "n": 55024,
+          "has_own_prior": 55024,
+          "has_cross_assay_prior": 44485
+        },
+        "unseen_cell": {
+          "n": 77278,
+          "has_own_prior": 77242,
+          "has_cross_assay_prior": 12052
+        },
+        "unseen_drug": {
+          "n": 147512,
+          "has_own_prior": 147512,
+          "has_cross_assay_prior": 111872
+        },
+        "both_unseen": {
+          "n": 20488,
+          "has_own_prior": 0,
+          "has_cross_assay_prior": 0
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "elapsed_s": 17.28,
+      "f2f_multi_assay_rows": 26940,
+      "frev_multi_assay_rows": 2744,
+      "cross_prior_stats": {
+        "unseen_pair": {
+          "n": 55965,
+          "has_own_prior": 55965,
+          "has_cross_assay_prior": 44364
+        },
+        "unseen_cell": {
+          "n": 83161,
+          "has_own_prior": 83161,
+          "has_cross_assay_prior": 12213
+        },
+        "unseen_drug": {
+          "n": 141485,
+          "has_own_prior": 141485,
+          "has_cross_assay_prior": 106037
+        },
+        "both_unseen": {
+          "n": 20754,
+          "has_own_prior": 0,
+          "has_cross_assay_prior": 0
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "elapsed_s": 16.59,
+      "f2f_multi_assay_rows": 30116,
+      "frev_multi_assay_rows": 3265,
+      "cross_prior_stats": {
+        "unseen_pair": {
+          "n": 57459,
+          "has_own_prior": 57459,
+          "has_cross_assay_prior": 47938
+        },
+        "unseen_cell": {
+          "n": 70125,
+          "has_own_prior": 70125,
+          "has_cross_assay_prior": 11925
+        },
+        "unseen_drug": {
+          "n": 139760,
+          "has_own_prior": 139760,
+          "has_cross_assay_prior": 111430
+        },
+        "both_unseen": {
+          "n": 17004,
+          "has_own_prior": 0,
+          "has_cross_assay_prior": 0
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "elapsed_s": 16.08,
+      "f2f_multi_assay_rows": 25066,
+      "frev_multi_assay_rows": 2994,
+      "cross_prior_stats": {
+        "unseen_pair": {
+          "n": 55992,
+          "has_own_prior": 55992,
+          "has_cross_assay_prior": 45355
+        },
+        "unseen_cell": {
+          "n": 88261,
+          "has_own_prior": 88261,
+          "has_cross_assay_prior": 12452
+        },
+        "unseen_drug": {
+          "n": 137469,
+          "has_own_prior": 137469,
+          "has_cross_assay_prior": 105627
+        },
+        "both_unseen": {
+          "n": 21831,
+          "has_own_prior": 0,
+          "has_cross_assay_prior": 0
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "elapsed_s": 22.65,
+      "f2f_multi_assay_rows": 49261,
+      "frev_multi_assay_rows": 5671,
+      "cross_prior_stats": {}
+    }
+  ]
+}
