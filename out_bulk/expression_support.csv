@@ -1,0 +1,13 @@
+expression24,n,source,covered,added,cumulative
+original,200607,CTRP,16388,16388,16388
+original,200607,PRISM,21006,17850,34238
+original,200607,HMS,1452,623,34861
+original,200607,secondary_new_drugs,7726,3548,38409
+original,200607,secondary_extra,0,0,38409
+original,200607,ctrp_extra,0,0,38409
+extra,75480,CTRP,2265,2265,2265
+extra,75480,PRISM,4039,3383,5648
+extra,75480,HMS,174,89,5737
+extra,75480,secondary_new_drugs,5561,4834,10571
+extra,75480,secondary_extra,10167,10167,20738
+extra,75480,ctrp_extra,5336,1247,21985

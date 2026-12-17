@@ -1,0 +1,32 @@
+[
+  {
+    "fold": 0,
+    "hms_pairs": 1792,
+    "passed": true
+  },
+  {
+    "fold": 1,
+    "hms_pairs": 808,
+    "passed": true
+  },
+  {
+    "fold": 2,
+    "hms_pairs": 1622,
+    "passed": true
+  },
+  {
+    "fold": 3,
+    "hms_pairs": 1987,
+    "passed": true
+  },
+  {
+    "fold": 4,
+    "hms_pairs": 1923,
+    "passed": true
+  },
+  {
+    "fold": 5,
+    "hms_pairs": 3133,
+    "passed": true
+  }
+]

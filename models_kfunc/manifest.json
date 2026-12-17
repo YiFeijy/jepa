@@ -1,0 +1,19 @@
+{
+  "seeds": [
+    42
+  ],
+  "training_signature": "fb6f1d7fb12dc9cfc51f9141a725819102dbd0e8a6ca64988a0ac52d1e4d59bd",
+  "columns": [
+    "ctrp_pv72",
+    "prism_lfc120",
+    "hms_r72",
+    "hms_g_rel"
+  ],
+  "sha256": {
+    "k4_prior.ts": "dbbe162c6e60319678697ae7bec7443ec83b9749298c51d0abb14abe02b87fad",
+    "k4_pure.ts": "c36c7cb02143c50f777f7d538ed957a95b5ceb1ebd01f6af94acc59a10301f4e",
+    "genes.txt": "ad9e2df8ea7966e8ec0a6d1dae42908f5dcceb30a6a73f01de15fb4ab7cc9482",
+    "example.npz": "5a54f1c1a96d56c40f78dbc919e08735067a64980901738b91019823cc954936",
+    "reference.npz": "f10def655e826c9d74d5edfdd85038844f5d8c46b0ba052f4e7dba5744f9f00e"
+  }
+}

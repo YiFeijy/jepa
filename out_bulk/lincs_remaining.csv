@@ -1,0 +1,7 @@
+pert_time,repeated,conditions
+2.0,True,81
+3.0,False,114
+4.0,True,353
+6.0,False,3204
+24.0,False,75480
+48.0,False,1

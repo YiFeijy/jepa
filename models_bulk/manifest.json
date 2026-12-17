@@ -1,0 +1,61 @@
+{
+  "models": {
+    "bulk": {
+      "epochs": [
+        38,
+        36,
+        33,
+        19,
+        19
+      ],
+      "file": "bulk_pure.ts",
+      "sha256": "220ed27faf4cd00cfa8badc913e357550ec71dc5965f54984ed7e2061fcc22f6"
+    },
+    "pairs": {
+      "epochs": [
+        37,
+        37,
+        33,
+        15,
+        15
+      ],
+      "file": "pairs_pure.ts",
+      "sha256": "bdba50fae237a7668cb9df90b4d8604187c735142fa35981e37bc91d9fb5ee84"
+    },
+    "all": {
+      "epochs": [
+        40,
+        34,
+        34,
+        12,
+        19
+      ],
+      "file": "all_pure.ts",
+      "sha256": "3fabf12284441f128302e95859cc3ee663eea5436b067eae1dacb6bb6085aa5b"
+    },
+    "joint": {
+      "epochs": [
+        39,
+        37,
+        37,
+        12,
+        19
+      ],
+      "file": "joint_pure.ts",
+      "sha256": "b43a9c8405d1e2311d488ce6d374580f8ae26f01e20c68e582b7d4efa2c97ec2"
+    }
+  },
+  "seed": 42,
+  "inputs": [
+    "ccle",
+    "chem",
+    "dose_uM"
+  ],
+  "function": [
+    "ctrp_pv72",
+    "prism_lfc120",
+    "hms_r72",
+    "hms_g_rel"
+  ],
+  "genes_sha256": "ad9e2df8ea7966e8ec0a6d1dae42908f5dcceb30a6a73f01de15fb4ab7cc9482"
+}

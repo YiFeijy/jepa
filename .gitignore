@@ -19,3 +19,21 @@ out_*/smoke/
 models/*.ts
 models_*/**/*.ts
 *.zip
+
+# K4 raw feature examples, model tensors and local builds
+models_kfunc/*.npz
+out_kfunc/**/*.npy
+out_kfunc/**/*.pt
+logs_kfunc/
+
+logs_bulk/
+models_bulk/*.npz
+out_bulk/*.npz
+
+out_*/*_s42
+logs_query/
+models_query/*.npz
+
+/cache_bulk
+/cache_kfunc
+/cache_kopt

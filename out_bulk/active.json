@@ -1,0 +1,32 @@
+{
+  "k4": {
+    "rows": 1004934,
+    "cells": 84,
+    "structures": 18724,
+    "groups": 6020
+  },
+  "bulk": {
+    "rows": 13426633,
+    "cells": 1160,
+    "structures": 24909,
+    "groups": 7067
+  },
+  "pairs": {
+    "rows": 13426633,
+    "cells": 1160,
+    "structures": 24909,
+    "groups": 7067
+  },
+  "joint": {
+    "rows": 13505866,
+    "cells": 1160,
+    "structures": 26492,
+    "groups": 7185
+  },
+  "all": {
+    "rows": 13505866,
+    "cells": 1160,
+    "structures": 26492,
+    "groups": 7185
+  }
+}
