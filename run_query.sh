@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+py="${PYTHON:-/home/data2/jiangyun/envs/Rdpy310/bin/python3}"
+mkdir -p out_query logs_query
+if [[ ${1:-} == bank ]]; then
+  "$py" -Bu query_bank.py 2>&1 | tee logs_query/bank.log
+else
+  "$py" -Bu query_train.py "$@" 2>&1 | tee -a logs_query/train.log
+fi

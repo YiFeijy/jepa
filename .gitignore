@@ -37,3 +37,8 @@ models_query/*.npz
 /cache_bulk
 /cache_kfunc
 /cache_kopt
+
+out_query/smoke_*/
+out_query/*/model.pt
+out_query/*/*.npz
+!out_query/*_s42/
