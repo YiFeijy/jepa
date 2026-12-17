@@ -41,4 +41,3 @@ models_query/*.npz
 out_query/smoke_*/
 out_query/*/model.pt
 out_query/*/*.npz
-!out_query/*_s42/

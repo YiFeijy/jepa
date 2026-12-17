@@ -1,0 +1,14 @@
+{
+  "models": {
+    "soft": "10ed965c16515f88cee3ac5deb933a9f5c831144a82e585802b9a4ce68fa8e0f",
+    "warm": "bd1926d6e195744e4bb17f2d84c4368d2f53a5fbba043c3c2551f7e51b0c4d10",
+    "joint": "7c07d593001079599942cabd4e77247e3b2c7217b8367e453bd54d88a6323921"
+  },
+  "columns": [
+    "ctrp_pv72",
+    "prism_lfc120",
+    "hms_r72",
+    "hms_g_rel"
+  ],
+  "genes": "ad9e2df8ea7966e8ec0a6d1dae42908f5dcceb30a6a73f01de15fb4ab7cc9482"
+}
