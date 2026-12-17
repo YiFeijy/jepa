@@ -41,7 +41,7 @@ def shuffled(both):
 
 @torch.no_grad()
 def run(arm):
-    prefix="hidden" if arm=="soft" else "warm_hidden"
+    prefix="hidden" if arm=="soft" else arm+"_hidden"
     raw=Inputs()
     parts=defaultdict(list)
     records=[]
@@ -51,6 +51,10 @@ def run(arm):
         data=Fold(raw,f)
         state=torch.load(run_dir(f,arm)/'model.pt',map_location='cuda',weights_only=True)
         assert state['signature']==(signature() if arm=='soft' else version())
+        if arm=='sweep':
+            from query_sweep import fingerprint
+            from query_train import read
+            assert read(run_dir(f,arm)/'sweep.json')['fingerprint']==fingerprint()
         net=QueryModel().cuda().eval()
         net.load_state_dict(state['state'])
         teacher=net.teacher
@@ -120,4 +124,7 @@ def run(arm):
 if __name__=='__main__':
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32=True
-    for arm in ("soft","warm"):run(arm)
+    import sys
+    for arm in (sys.argv[1:] or ["soft","warm","sweep"]):
+        assert arm in ("soft","warm","sweep")
+        run(arm)

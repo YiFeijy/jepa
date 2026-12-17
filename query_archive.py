@@ -6,12 +6,13 @@ from pathlib import Path
 
 def archive():
     records=[]
-    for name in (*ARMS,*NEW):
+    for name in (*ARMS,*NEW,"sweep"):
         for f in range(6):
             d=run_dir(f,name)
             assert (d/'model.pt').is_file()
             record=read(d/'done.json')
             record['history']=read(d/'history.json')
+            if name=='sweep':record['sweep']=read(d/'sweep.json')
             if name=='warm':record['teacher_pretrain']=read(d/'pretrain.json')
             if name=='permuted':
                 assert read(d/'pretrain.json')==read(run_dir(f,'warm')/'pretrain.json')

@@ -4,17 +4,20 @@ from kreport import contrast,KFUNC_NAMES,QUADRANTS
 from query_train import OUT,run_dir,ARMS,signature,read,EPOCHS,folder,SEED
 from query_bank import K
 from query_warm import NEW,TUNE,version
+from query_sweep import fingerprint
+EXTRA=(*NEW,"sweep")
 from bulk_ranking import by_group
 import numpy as np
 import pandas as pd
 
 def report():
     runs=[]
+    full=[]
     table=[]
     ranking=[]
     parts=defaultdict(list)
-    for a in (*ARMS,*NEW):
-        token=version() if a in NEW else signature()
+    for a in (*ARMS,*EXTRA):
+        token=version() if a in EXTRA else signature()
         epochs=[]
         for f in range(6):
             d=run_dir(f,a)
@@ -24,16 +27,25 @@ def report():
             assert np.isfinite([r['loss'] for r in h]).all()
             if f<5:
                 scores=np.array([r['val'] for r in h])@np.array([.5,.26,.17,.035,.035])
-                assert np.isfinite(scores).all() and len(h)==(TUNE if a in NEW else EPOCHS)
+                assert np.isfinite(scores).all() and len(h)==(TUNE if a in EXTRA else EPOCHS)
                 assert np.argmin(scores)+1==done['epoch']
                 epochs.append(done['epoch'])
             else:assert len(h)==done['epoch']==int(np.median(epochs)) and all(v['val'] is None for v in h)
             bank=done.pop('banks')
+            if a=='sweep':
+                meta=read(d/'sweep.json')
+                assert meta['fingerprint']==fingerprint()
+                for b,v in zip(bank,meta['coverage']):
+                    assert v['queries']==b['n'] and v['with_neighbor']<=b['n']
+                    full.append(dict(fold=f,**v))
+                done['sweep_signature']=meta['fingerprint']
+                done['elapsed_including_sweep']=meta['elapsed']
             runs.append(dict(**done,n_e=bank[0]['n'],n_f=bank[1]['n']))
+    pd.DataFrame(full).to_csv(OUT/'sweep_coverage.csv',index=False)
     pd.DataFrame(runs).to_csv(OUT/'runs.csv',index=False)
     truth=np.load(K/'y1.npy')
     for f in range(5):
-        dirs={a:run_dir(f,a) for a in (*ARMS,*NEW)}
+        dirs={a:run_dir(f,a) for a in (*ARMS,*EXTRA)}
         dirs['joint']=folder('joint',f)
         z=np.load(K/f'f{f}.npz')
         for j in [0,1]:
@@ -71,7 +83,7 @@ def report():
                         rho=by_group(x)
                         for a,r1 in rho.mean().items():ranking.append([a,f,q,name[:-4],len(rho),r1])
                     diff=pd.DataFrame({a+'_minus_'+b:values[a]-values[b] for a,b in [
-                        ('soft','joint'),('soft','no_bank'),('no_bank','joint'),('warm','joint'),('warm','permuted'),('warm','soft')]})
+                        ('soft','joint'),('soft','no_bank'),('no_bank','joint'),('warm','joint'),('warm','permuted'),('warm','soft'),('sweep','warm'),('sweep','joint')]})
                     diff['weight']=1.
                     parts[q,name].append(diff.groupby(r['group'][i]).sum().rename_axis('group')/len(i))
         z.close()

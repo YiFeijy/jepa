@@ -9,6 +9,7 @@ import pandas as pd
 from query_train import ROOT,OUT,run_dir,signature,folder,read
 from query_bank import K,C,parent_signature
 from query_warm import version
+from query_sweep import fingerprint
 from query_model import QueryModel
 from kexport import Model,tables
 from kpredict import inputs,predict,NAMES
@@ -27,6 +28,7 @@ class Deploy(nn.Module):
         saved=torch.load(path/'model.pt',map_location='cpu',weights_only=True)
         assert saved['signature']==(signature() if arm=='soft' else version())
         assert saved['epoch']==read(path/'done.json')['epoch']
+        if arm=='sweep':assert read(path/'sweep.json')['fingerprint']==fingerprint()
         q=QueryModel()
         q.load_state_dict(saved['state'])
         self.student=q.student
@@ -53,7 +55,7 @@ def replay():
     y=np.load(K/'y0.npy',mmap_mode='r')
     records=[]
     for f in range(5):
-        for arm in ('soft','warm'):
+        for arm in ('soft','warm','sweep'):
             net=Deploy(f,arm).eval()
             for j,r in enumerate(rows):
                 a=dict(np.load(run_dir(f,arm)/f'test{j}.npz'))
@@ -87,7 +89,7 @@ def export():
     np.savez(DST/'example.npz',ccle=raw[0],chem=raw[1],dose_uM=raw[2])
     (DST/'genes.txt').write_text('\n'.join(x['genes'])+'\n')
     info={}
-    for arm in ['soft','warm','joint']:
+    for arm in ['soft','warm','sweep','joint']:
         net=Deploy(5,arm).eval()
         path=DST/f'{arm}.ts'
         ts=torch.jit.freeze(torch.jit.trace(net,raw).eval())

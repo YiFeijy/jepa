@@ -9,7 +9,35 @@ from query_bank import K,OUT
 from src.kmetrics import evaluate_scalar_endpoint
 from bulk_ranking import by_group
 
+def check_coverage():
+    from query_sweep import SIZE, fingerprint
+    runs=pd.read_csv(OUT/'runs.csv')
+    assert len(runs)==30 and runs.groupby('arm').fold.nunique().eq(6).all()
+    sweep=runs[runs.arm=='sweep'].set_index('fold')
+    assert sweep.sweep_signature.eq(fingerprint()).all()
+    visits=pd.read_csv(OUT/'sweep_neighbors.csv').set_index(['fold','target'],verify_integrity=True)
+    logs=pd.read_csv(OUT/'sweep_coverage.csv').set_index(['fold','target'],verify_integrity=True)
+    sampled=pd.read_csv(OUT/'sampling.csv').set_index(['fold','target','stage'],verify_integrity=True)
+    assert len(visits)==len(logs)==12 and len(sampled)==36
+    for f in range(6):
+        for j,target in enumerate(('expression','function')):
+            v=visits.loc[f,target]
+            q=logs.loc[f,j]
+            sizes=sweep.loc[f,['n_e','n_f']].to_list()
+            source,peer=sizes[j],sizes[1-j]
+            assert q.queries==v.queries==source and v.donor_pool==peer
+            assert q.steps*SIZE[j]-q.padding==source and 0<=q.padding<SIZE[j]
+            assert v.with_neighbor==q.with_neighbor and v.blocked_pair_hits==0
+            assert 0<=v.neither<=v.with_neighbor<=source
+            assert v.with_neighbor-v.neither<=v.same_structure+v.same_cell
+            assert 0<=v.extra_donors<=v.unique_donors<=peer
+            for phase in ('soft','teacher','distill'):
+                r=sampled.loc[f,target,phase]
+                assert 0<=r.queries_without_anchor<=r.unique_queries<=min(source,r.draws)
+                assert 0<=r.extra_donors<=r.unique_donors<=r.donor_pool==peer
+
 def check():
+    check_coverage()
     torch.manual_seed(42)
     torch.set_num_threads(2)
     teacher=Teacher().eval()
@@ -43,7 +71,8 @@ def check():
         stats=evaluate_scalar_endpoint(a,v,c,d,ld)[0]
         tab=pd.DataFrame(dict(cell=c,drug=d,dose=ld.round(2),truth=a,pred=v))
         assert abs(by_group(tab).pred.mean()-stats['ctrp_cell_spearman'])<1.e-7
-    assert np.array_equal(pd.read_csv(OUT/'hidden_counts.csv'),pd.read_csv(OUT/'warm_hidden_counts.csv'))
+    for arm in ('warm','sweep'):
+        pd.testing.assert_frame_equal(pd.read_csv(OUT/'hidden_counts.csv'),pd.read_csv(OUT/f'{arm}_hidden_counts.csv'))
     a=pd.read_csv(OUT/'scores.csv')
     assert a.groupby(['fold','metric','quadrant']).n.nunique().max()==1
     # Archive a compact description of sample identity without copying any raw responses.
